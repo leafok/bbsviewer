@@ -19,7 +19,7 @@ jobs:
           - os: ubuntu-22.04
             args: ''
           - os: macos-15-intel
-            args: --target universal-apple-darwin
+            args: --target universal-apple-darwin --bundles app
           - os: windows-latest
             args: ''
 
@@ -79,3 +79,19 @@ jobs:
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
+
+      - name: Create and upload macOS DMG
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          BUNDLE_DIR="src-tauri/target/universal-apple-darwin/release/bundle"
+          APP_PATH="$BUNDLE_DIR/macos/BBSViewer.app"
+          STAGE_DIR="$(mktemp -d)"
+          cp -R "$APP_PATH" "$STAGE_DIR/"
+          ln -s /Applications "$STAGE_DIR/Applications"
+          DMG_PATH="$BUNDLE_DIR/BBSViewer_${VERSION}_universal.dmg"
+          hdiutil create -volname "BBSViewer" -srcfolder "$STAGE_DIR" -ov -format UDZO "$DMG_PATH"
+          gh release upload "${{ github.ref_name }}" "$DMG_PATH" --clobber
