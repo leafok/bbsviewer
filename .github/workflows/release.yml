@@ -15,10 +15,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-22.04
-          - macos-latest
-          - windows-latest
+        include:
+          - os: ubuntu-22.04
+            args: ''
+          - os: macos-15-intel
+            args: --target universal-apple-darwin
+          - os: windows-latest
+            args: ''
 
     steps:
       - name: Checkout
@@ -58,6 +61,10 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Add macOS Rust targets
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
       - name: Build and attach to GitHub release
         uses: tauri-apps/tauri-action@v0
         env:
@@ -71,3 +78,4 @@ jobs:
             See the assets below for Linux, macOS and Windows builds.
           releaseDraft: false
           prerelease: false
+          args: ${{ matrix.args }}
