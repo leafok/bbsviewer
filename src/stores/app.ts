@@ -42,7 +42,7 @@ export interface FlattenedSection extends Section {
 }
 
 const defaultSettings: Settings = {
-  base_url: "http://www-dev.wk/bbs",
+  base_url: "https://www.fenglin.info/bbs",
   proxy_enabled: false,
   proxy_server: "",
   proxy_port: "",

@@ -26,7 +26,7 @@ struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            base_url: "http://www-dev.wk/bbs".into(),
+            base_url: "https://www.fenglin.info/bbs".into(),
             proxy_enabled: false,
             proxy_server: String::new(),
             proxy_port: String::new(),

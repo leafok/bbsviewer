@@ -55,7 +55,7 @@ async function save() {
   >
     <n-form label-placement="left" :label-width="96">
       <n-form-item label="站点地址">
-        <n-input v-model:value="form.base_url" placeholder="http://www-dev.wk/bbs" />
+        <n-input v-model:value="form.base_url" placeholder="https://www.fenglin.info/bbs" />
       </n-form-item>
       <n-form-item label="HTTP 代理">
         <n-switch v-model:value="form.proxy_enabled" />
