@@ -1,0 +1,22 @@
+[package]
+name = "bbsviewer"
+version = "2.0.0"
+description = "BBSViewer desktop client for LeafOK BBS"
+authors = ["leaflet"]
+edition = "2021"
+
+[lib]
+name = "bbsviewer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "cookies", "gzip", "rustls-tls"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+base64 = "0.22"
