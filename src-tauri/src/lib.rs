@@ -1025,7 +1025,9 @@ fn open_external(url: String) -> Result<(), String> {
     #[cfg(target_os = "macos")]
     let result = Command::new("open").arg(trimmed).spawn();
     #[cfg(target_os = "windows")]
-    let result = Command::new("cmd").args(["/C", "start", ""]).arg(trimmed).spawn();
+    let result = Command::new("rundll32")
+        .args(["url.dll,FileProtocolHandler", trimmed])
+        .spawn();
 
     result.map(|_| ()).map_err(|e| format!("无法打开浏览器: {}", e))
 }
