@@ -1,6 +1,6 @@
 [package]
 name = "bbsviewer"
-version = "2.0.0"
+version = "2.0.1"
 description = "BBSViewer desktop client for LeafOK BBS"
 authors = ["leaflet"]
 edition = "2021"

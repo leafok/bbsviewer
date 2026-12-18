@@ -65,13 +65,6 @@ npx tauri build --no-bundle
 - `src-tauri/tauri.conf.json` 的 `version`
 - `src-tauri/Cargo.toml` 的 `version`
 
-推送 `v*` tag 会触发 Release workflow，在 Linux、Windows 和 macOS（universal 二进制）构建并创建 GitHub Release：
-
-```bash
-git tag v2.0.0
-git push origin v2.0.0
-```
-
 ## 服务端要求
 
 客户端需要服务端（[leafok_bbs](https://github.com/leafok/leafok_bbs)）提供：

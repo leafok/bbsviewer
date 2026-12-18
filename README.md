@@ -65,13 +65,6 @@ Keep the version number consistent in these three places before releasing:
 - `version` in `src-tauri/tauri.conf.json`
 - `version` in `src-tauri/Cargo.toml`
 
-Pushing a `v*` tag triggers the Release workflow, which builds on Linux, Windows and macOS (universal binary) and creates a GitHub Release:
-
-```bash
-git tag v2.0.0
-git push origin v2.0.0
-```
-
 ## Server Requirements
 
 The client requires a server ([leafok_bbs](https://github.com/leafok/leafok_bbs)) providing:
