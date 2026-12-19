@@ -100,8 +100,30 @@ function openFromList(item: { aid: number; tid: number }) {
 
       <div class="app-body">
         <aside class="sidebar">
-          <n-tabs v-model:value="store.guideMode" type="line" size="small" class="sidebar-tabs">
-            <n-tab-pane name="online" tab="在线论坛">
+          <div class="sidebar-tabs">
+            <div class="sidebar-tab-nav" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                class="sidebar-tab"
+                :class="{ active: store.guideMode === 'online' }"
+                :aria-selected="store.guideMode === 'online'"
+                @click="store.guideMode = 'online'"
+              >
+                在线论坛
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="sidebar-tab"
+                :class="{ active: store.guideMode === 'offline' }"
+                :aria-selected="store.guideMode === 'offline'"
+                @click="store.guideMode = 'offline'"
+              >
+                精华下载
+              </button>
+            </div>
+            <div v-show="store.guideMode === 'online'" class="sidebar-tab-pane">
               <div class="scope-switch">
                 <n-radio-group
                   :value="store.scope"
@@ -128,9 +150,9 @@ function openFromList(item: { aid: number; tid: number }) {
                   </div>
                 </div>
               </div>
-            </n-tab-pane>
+            </div>
 
-            <n-tab-pane name="offline" tab="精华下载">
+            <div v-show="store.guideMode === 'offline'" class="sidebar-tab-pane">
               <div class="offline-toolbar">
                 <n-button
                   size="small"
@@ -163,8 +185,8 @@ function openFromList(item: { aid: number; tid: number }) {
                   </div>
                 </div>
               </div>
-            </n-tab-pane>
-          </n-tabs>
+            </div>
+          </div>
         </aside>
 
         <section v-if="store.guideMode === 'online'" class="list-panel">
