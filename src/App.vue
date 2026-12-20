@@ -358,7 +358,7 @@ function openFromList(item: { aid: number; tid: number }) {
       >
         <div class="about-box">
           <div class="about-name">BBSViewer {{ packageInfo.version }}</div>
-          <pre class="about-license">Copyright (C) 2003-2005, 2026 Leaflet &lt;leaflet@leafok.com&gt;
+          <pre class="about-license">Copyright (C) 2003-2005, 2026 Ling YE &lt;leaflet@leafok.com&gt;
 
 This software comes with ABSOLUTELY NO WARRANTY.
 

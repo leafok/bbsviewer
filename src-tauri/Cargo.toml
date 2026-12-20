@@ -2,7 +2,7 @@
 name = "bbsviewer"
 version = "2.0.1"
 description = "BBSViewer desktop client for LeafOK BBS"
-authors = ["leaflet"]
+authors = ["Ling YE"]
 edition = "2021"
 
 [lib]

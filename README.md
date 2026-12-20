@@ -91,6 +91,6 @@ On Linux:
 
 ## License
 
-Copyright (C) 2003-2005, 2026 Leaflet <leaflet@leafok.com>
+Copyright (C) 2003-2005, 2026 Ling YE <leaflet@leafok.com>
 
 This program is free software; see [LICENSE](LICENSE) for the full license terms.

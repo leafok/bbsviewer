@@ -91,6 +91,6 @@ Linux 下为：
 
 ## 许可证
 
-Copyright (C) 2003-2005, 2026 Leaflet <leaflet@leafok.com>
+Copyright (C) 2003-2005, 2026 Ling YE <leaflet@leafok.com>
 
 本项目为自由软件，授权条款见 [LICENSE](LICENSE)。
